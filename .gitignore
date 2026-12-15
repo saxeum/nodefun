@@ -9,3 +9,7 @@ build/
 # vite / tsc build info
 *.tsbuildinfo
 client/node_modules/.tmp/
+
+# wrangler local state
+.wrangler/
+server/dist/

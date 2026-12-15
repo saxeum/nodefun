@@ -17,5 +17,9 @@
   },
   "devDependencies": {
     "concurrently": "^9.1.2"
+  },
+  "allowScripts": {
+    "workerd@1.20261208.1": true,
+    "esbuild@0.28.2": true
   }
 }

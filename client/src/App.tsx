@@ -1,5 +1,5 @@
 import { useCallback, useEffect, useState } from "react";
-import { api, type Todo } from "./api.ts";
+import { client, type Todo } from "./api.ts";
 
 export default function App() {
   const [todos, setTodos] = useState<Todo[]>([]);
@@ -8,17 +8,19 @@ export default function App() {
   const [error, setError] = useState<string | null>(null);
 
   const refresh = useCallback(async () => {
-    try {
-      setTodos(await api.listTodos());
-      setError(null);
-    } catch (e) {
-      setError((e as Error).message);
+    const res = await client.api.todos.$get();
+    if (!res.ok) {
+      setError(`request failed (${res.status})`);
+      return;
     }
+    setTodos(await res.json());
+    setError(null);
   }, []);
 
   useEffect(() => {
-    api
-      .health()
+    client.api.health
+      .$get()
+      .then((r) => r.json())
       .then((h) => setStatus(`API ${h.status}`))
       .catch((e: Error) => setStatus(`API down: ${e.message}`));
     void refresh();
@@ -28,22 +30,35 @@ export default function App() {
     e.preventDefault();
     const value = text.trim();
     if (!value) return;
-    try {
-      const todo = await api.addTodo(value);
-      setTodos((prev) => [...prev, todo]);
-      setText("");
-    } catch (err) {
-      setError((err as Error).message);
+    const res = await client.api.todos.$post({ json: { text: value } });
+    if (!res.ok) {
+      setError(`request failed (${res.status})`);
+      return;
     }
+    const created = await res.json();
+    setTodos((prev) => [...prev, created]);
+    setText("");
   }
 
   async function toggle(todo: Todo) {
-    const updated = await api.toggleTodo(todo.id, !todo.done);
+    const res = await client.api.todos[":id"].$patch({
+      param: { id: String(todo.id) },
+      json: { done: !todo.done },
+    });
+    if (!res.ok) {
+      setError(`request failed (${res.status})`);
+      return;
+    }
+    const updated = await res.json();
     setTodos((prev) => prev.map((t) => (t.id === updated.id ? updated : t)));
   }
 
   async function remove(id: number) {
-    await api.deleteTodo(id);
+    const res = await client.api.todos[":id"].$delete({ param: { id: String(id) } });
+    if (!res.ok) {
+      setError(`request failed (${res.status})`);
+      return;
+    }
     setTodos((prev) => prev.filter((t) => t.id !== id));
   }
 
