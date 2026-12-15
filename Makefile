@@ -32,15 +32,15 @@ clean: ## Remove build output and local wrangler state
 	rm -rf client/dist server/dist server/.wrangler
 
 # --- Plan 9 (plan9port) terminals -------------------------------------------
-# These run the plan9port tools with the Monofur Nerd Font Mono at 24px.
+# These run the plan9port tools with the Monofur Nerd Font Mono at 40px.
 # fontsrv (shipped with plan9port) serves host TTFs as Plan 9 fonts under
 # /mnt/font/<name>/<size>a/font; Openfont starts it on demand, so it need not
 # be running first.  Override with `make acme FONT=/mnt/font/Iosevka/40a/font`.
 PLAN9 ?= /usr/lib/plan9
-FONT  ?= /mnt/font/MonofurNFM/24a/font
+FONT  ?= /mnt/font/MonofurNFM/40a/font
 
-9term: ## Run 9term with Monofur Nerd Font Mono at 24px
+9term: ## Run 9term with Monofur Nerd Font Mono at 40px
 	PLAN9=$(PLAN9) 9term -f $(FONT)
 
-acme: ## Run acme with Monofur Nerd Font Mono at 24px (body and tag)
+acme: ## Run acme with Monofur Nerd Font Mono at 40px (body and tag)
 	acme -F $(FONT) -f $(FONT)
