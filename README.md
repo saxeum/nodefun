@@ -33,6 +33,18 @@ npm run dev
 
 ## Scripts
 
+Run `make` (default target `help`) for the common tasks:
+
+```sh
+make dev        # API (workerd) + web dev server together
+make dev-server # API only, on :8787
+make dev-client # web dev server only, on :5173
+make build      # type-check and build both packages
+make deploy     # deploy the Worker to Cloudflare
+```
+
+Or call npm directly:
+
 | Command              | Description                                      |
 | -------------------- | ------------------------------------------------ |
 | `npm run dev`        | Run API + web dev servers together               |
