@@ -3,13 +3,16 @@
 // For a full list of overridable settings, and general information on folder-specific settings,
 // see the documentation: https://zed.dev/docs/configuring-zed#settings-files
 {
+  // Zed's built-in TypeScript support runs vtsls, not typescript-language-server.
+  // Point it at the TypeScript installed by npm (hoisted to the workspace root)
+  // so the editor type-checks with the same version as `npm run typecheck`.
   "lsp": {
-    "typescript-language-server": {
-      "initialization_options": {
-        "preferences": {
-          "includeInlayParameterNameHints": "all",
-          "includeInlayVariableTypeHints": true
-        }
+    "vtsls": {
+      "settings": {
+        "typescript.tsdk": "node_modules/typescript/lib",
+        "vtsls.autoUseWorkspaceTsdk": true,
+        "typescript.inlayHints.parameterNames.enabled": "all",
+        "typescript.inlayHints.variableTypes.enabled": true
       }
     }
   },
