@@ -1,7 +1,7 @@
 .DEFAULT_GOAL := help
 
 .PHONY: help install dev dev-server dev-client build typecheck deploy clean \
-        9term acme sam
+        9term 9termr acme sam
 
 help: ## Show this help
 	@grep -E '^[a-zA-Z0-9_-]+:.*?## .*$$' $(MAKEFILE_LIST) \
@@ -40,12 +40,14 @@ clean: ## Remove build output and local wrangler state
 # `make sam` sets that in the environment.  Pass a file with `make sam FILE=x`.
 PLAN9 ?= /usr/lib/plan9
 FONT  ?= /mnt/font/MonofurNFM/40a/font
-# 9term's -r gives white on black (needs the patched build in plan9-hidpi,
-# which the /usr/local/bin/9term shim provides).  `make 9term REV=1`.
-REV   ?=
+# 9termr runs reverse video (white on black).  -r is not in stock 9term; it
+# comes from the patched build in plan9-hidpi, which the /usr/local/bin/9term
+# shim puts on PATH -- the same pattern as the patched acme.
+9term: ## Run 9term with Monofur Nerd Font Mono at 40px
+	PLAN9=$(PLAN9) 9term -f $(FONT)
 
-9term: ## Run 9term with Monofur Nerd Font Mono at 40px (REV=1 for reverse)
-	PLAN9=$(PLAN9) 9term $(if $(REV),-r) -f $(FONT)
+9termr: ## Run 9term in reverse video: white on black, Monofur 40px
+	PLAN9=$(PLAN9) 9term -r -f $(FONT)
 
 acme: ## Run acme with Monofur Nerd Font Mono at 40px (body and tag)
 	acme -F $(FONT) -f $(FONT)
