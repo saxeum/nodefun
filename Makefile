@@ -1,7 +1,7 @@
 .DEFAULT_GOAL := help
 
 .PHONY: help install dev dev-server dev-client build typecheck deploy clean \
-        9term acme
+        9term acme sam
 
 help: ## Show this help
 	@grep -E '^[a-zA-Z0-9_-]+:.*?## .*$$' $(MAKEFILE_LIST) \
@@ -36,6 +36,8 @@ clean: ## Remove build output and local wrangler state
 # fontsrv (shipped with plan9port) serves host TTFs as Plan 9 fonts under
 # /mnt/font/<name>/<size>a/font; Openfont starts it on demand, so it need not
 # be running first.  Override with `make acme FONT=/mnt/font/Iosevka/40a/font`.
+# sam has no font flag: it takes the font from $font (libdraw's initdraw), so
+# `make sam` sets that in the environment.  Pass a file with `make sam FILE=x`.
 PLAN9 ?= /usr/lib/plan9
 FONT  ?= /mnt/font/MonofurNFM/40a/font
 
@@ -44,3 +46,6 @@ FONT  ?= /mnt/font/MonofurNFM/40a/font
 
 acme: ## Run acme with Monofur Nerd Font Mono at 40px (body and tag)
 	acme -F $(FONT) -f $(FONT)
+
+sam: ## Run sam with Monofur Nerd Font Mono at 40px (set $font)
+	font=$(FONT) sam $(FILE)
